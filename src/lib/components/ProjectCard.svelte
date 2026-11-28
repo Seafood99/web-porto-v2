@@ -38,9 +38,6 @@
 
 	let slides = $derived(project.images.slice(0, 4));
 	let active = $derived(isHovered || isFocused);
-	let statusLabel = $derived(
-		project.status === 'live' ? 'Live' : project.status === 'source' ? 'Source' : 'Private'
-	);
 	let externalAria = $derived(
 		project.status === 'source'
 			? `View the ${project.name} source code in a new tab`
@@ -195,45 +192,6 @@
 	</div>
 
 	<div class="card-top">
-		<span class="badge badge--{project.status}">
-			{#if project.status === 'live'}
-				<span class="dot" aria-hidden="true"></span>
-			{:else if project.status === 'source'}
-				<svg
-					class="badge-icon"
-					width="11"
-					height="11"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2.2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<polyline points="8 6 2 12 8 18" />
-					<polyline points="16 6 22 12 16 18" />
-				</svg>
-			{:else}
-				<svg
-					class="badge-icon"
-					width="11"
-					height="11"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2.2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<rect x="4" y="10" width="16" height="10" rx="2" />
-					<path d="M8 10V7a4 4 0 0 1 8 0v3" />
-				</svg>
-			{/if}
-			{statusLabel}
-		</span>
-
 		{#if project.externalUrl}
 			<a
 				class="ext"
@@ -475,39 +433,9 @@
 		z-index: 3;
 		display: flex;
 		align-items: flex-start;
-		justify-content: space-between;
+		justify-content: flex-end;
 		gap: 0.75rem;
 		pointer-events: none;
-	}
-
-	.badge {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.42rem;
-		padding: 0.38rem 0.72rem;
-		border-radius: 999px;
-		background: rgba(8, 14, 26, 0.44);
-		border: 1px solid rgba(255, 255, 255, 0.18);
-		backdrop-filter: blur(10px);
-		-webkit-backdrop-filter: blur(10px);
-		font-size: 0.64rem;
-		font-weight: 600;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: #fff;
-	}
-
-	.dot {
-		width: 6px;
-		height: 6px;
-		border-radius: 50%;
-		background: #4ade80;
-		box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18);
-	}
-
-	.badge-icon {
-		display: block;
-		opacity: 0.9;
 	}
 
 	.ext {

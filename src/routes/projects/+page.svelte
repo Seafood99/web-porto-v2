@@ -1,30 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { afterNavigate, onNavigate } from '$app/navigation';
-	import { projectCards, liveProjectCount } from '$lib/projects';
+	import { projectCards } from '$lib/projects';
 	import ProjectCard from '$lib/components/ProjectCard.svelte';
 	import ScrollBack from '$lib/components/ScrollBack.svelte';
 
 	let gridEl: HTMLElement | undefined = $state();
 	let activeSlug: string | null = $state(null);
 	let transitionSlug: string | null = $state(null);
-	let reduced = $state(false);
-
-	let stats = $state({
-		projects: 0,
-		live: 0,
-		years: 0
-	});
-
-	const targets = {
-		projects: projectCards.length,
-		live: liveProjectCount,
-		years: 24
-	};
-
-	function pad(value: number): string {
-		return String(Math.max(0, Math.round(value))).padStart(2, '0');
-	}
 
 	// One clean shared-element transition from a card cover into the case-study hero.
 	onNavigate((navigation) => {
@@ -47,31 +30,6 @@
 
 	onMount(() => {
 		const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-		reduced = motion.matches;
-
-		let raf = 0;
-		if (motion.matches) {
-			stats = { ...targets };
-		} else {
-			const start = performance.now();
-			const duration = 1100;
-
-			const tick = (now: number) => {
-				const progress = Math.min(1, (now - start) / duration);
-				const eased = 1 - Math.pow(1 - progress, 3);
-
-				stats = {
-					projects: targets.projects * eased,
-					live: targets.live * eased,
-					years: targets.years * eased
-				};
-
-				if (progress < 1) raf = requestAnimationFrame(tick);
-				else stats = { ...targets };
-			};
-
-			raf = requestAnimationFrame(tick);
-		}
 
 		let observer: IntersectionObserver | undefined;
 
@@ -97,7 +55,6 @@
 		}
 
 		return () => {
-			cancelAnimationFrame(raf);
 			observer?.disconnect();
 		};
 	});
@@ -125,21 +82,6 @@
 	<div class="page-wrap">
 		<header class="projects-head">
 			<h1 class="head-title">Selected <em>work.</em></h1>
-
-			<dl class="stats" aria-label="Project facts">
-				<div class="stat">
-					<dt>Projects</dt>
-					<dd>{pad(stats.projects)}</dd>
-				</div>
-				<div class="stat">
-					<dt>Live sites</dt>
-					<dd>{pad(stats.live)}</dd>
-				</div>
-				<div class="stat">
-					<dt>Years</dt>
-					<dd>{pad(stats.years)}<span class="suffix">–26</span></dd>
-				</div>
-			</dl>
 		</header>
 
 		<ul class="bento" bind:this={gridEl} aria-label="Projects">
@@ -237,43 +179,6 @@
 	.head-title em {
 		font-style: italic;
 		padding-left: 0.04em;
-	}
-
-	.stats {
-		display: flex;
-		align-items: flex-end;
-		gap: clamp(1.25rem, 3vw, 2.75rem);
-		margin: 0;
-	}
-
-	.stat {
-		display: flex;
-		flex-direction: column;
-		gap: 0.15rem;
-	}
-
-	.stat dt {
-		font-size: 0.6rem;
-		font-weight: 600;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
-		color: var(--text-muted);
-	}
-
-	.stat dd {
-		margin: 0;
-		font-family: 'Instrument Serif', Georgia, serif;
-		font-weight: 400;
-		font-size: clamp(1.2rem, 1.9vw, 1.55rem);
-		line-height: 1;
-		letter-spacing: -0.01em;
-		color: var(--text);
-		font-variant-numeric: tabular-nums;
-	}
-
-	.stat .suffix {
-		font-size: 0.72em;
-		color: var(--text-muted);
 	}
 
 	/* Bento */
@@ -405,12 +310,6 @@
 		.projects-head {
 			align-items: flex-start;
 			flex-direction: column;
-			gap: 1rem;
-		}
-
-		.stats {
-			width: 100%;
-			justify-content: space-between;
 			gap: 1rem;
 		}
 	}

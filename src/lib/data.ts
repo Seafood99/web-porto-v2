@@ -90,67 +90,40 @@ export const projects: Project[] = [
 		featured: true,
 		study: {
 			role: 'Full-stack developer',
-			year: '2026',
-			team: 'TODO: confirm the team size and roles.',
+			year: 'TODO',
 			status: 'live',
 			liveUrl: 'https://taktikgroup.co.id/',
 			overview:
-				'A bilingual company profile and content-managed marketing site for Taktik Sejahtera Abadi, a construction and property company. The public site presents services and portfolio work while an admin panel lets the client update content without a developer.',
-			challenge:
-				'TODO: describe the brief, deadline, and constraints the client set for this build.',
+				'Full-stack company profile for a construction & property company with an integrated CMS admin panel.',
+			challenge: 'TODO: what the client needed / constraints',
 			features: [
+				{ title: 'Bilingual (ID/EN)', text: 'Fully bilingual frontend.' },
 				{
-					title: 'Content-managed pages',
-					text: 'Public pages are driven by the CMS admin panel instead of hard-coded content.'
-				},
-				{
-					title: 'Secure admin access',
-					text: 'Better Auth guards admin sessions, and content changes run through Next.js server actions.'
+					title: 'CMS admin panel',
+					text: 'Dynamic content management with secure admin login via Better Auth.'
 				},
 				{
 					title: 'Type-safe data layer',
-					text: 'PostgreSQL with Drizzle ORM keeps the content schema and queries aligned.'
+					text: 'PostgreSQL with Drizzle ORM for type-safe queries.'
 				},
 				{
-					title: 'Bilingual frontend',
-					text: 'The SvelteKit frontend serves Indonesian and English versions of the site.'
-				},
-				{
-					title: 'Motion and styling',
-					text: 'GSAP scroll animations and Tailwind v4 shape the public-facing experience.'
-				},
-				{
-					title: 'Client-managed deployment',
-					text: 'The site runs on the client’s VPS behind an Nginx reverse proxy.'
+					title: 'Scroll animations',
+					text: 'GSAP scroll animations, styled with Tailwind CSS v4.'
 				}
 			],
 			decisions: [
+				{ decision: 'PostgreSQL + Drizzle ORM', why: 'Type-safe queries', tradeoff: 'TODO' },
+				{ decision: 'Better Auth for admin login', why: 'Secure admin access', tradeoff: 'TODO' },
 				{
-					decision: 'Run the CMS on Next.js server actions.',
-					why: 'Admin mutations stay on the server, and Better Auth handles the secure login flow without a separate API.',
-					tradeoff: 'TODO: record the trade-off.'
-				},
-				{
-					decision: 'Store content in PostgreSQL with Drizzle ORM.',
-					why: 'The content schema and queries share one type-safe model.',
-					tradeoff: 'TODO: record the trade-off.'
-				},
-				{
-					decision: 'Serve the public site from SvelteKit.',
-					why: 'One codebase ships the Indonesian and English frontend with GSAP motion.',
-					tradeoff: 'TODO: record the trade-off.'
-				},
-				{
-					decision: 'Deploy to the client-managed VPS behind Nginx.',
-					why: 'The client keeps control of hosting and the reverse proxy.',
-					tradeoff: 'TODO: record the trade-off.'
+					decision: 'Client-managed VPS + Nginx reverse proxy',
+					why: 'TODO',
+					tradeoff: 'TODO'
 				}
 			],
 			architecture: {
-				text: 'SvelteKit serves the public site. Next.js runs the CMS and admin panel, backed by PostgreSQL through Drizzle. Both apps sit behind Nginx on a client-managed VPS.'
+				text: 'Deployed to a client-managed VPS behind an Nginx reverse proxy.'
 			},
-			outcome:
-				'The company profile is live at taktikgroup.co.id with an admin panel the client uses to update content. TODO: add lessons learned or measured results.',
+			outcome: 'TODO',
 			gallery: [
 				{ src: '/assets/projects/tsa/tsa-1.webp', w: 800, h: 412 },
 				{ src: '/assets/projects/tsa/tsa-2.webp', w: 800, h: 409 }
