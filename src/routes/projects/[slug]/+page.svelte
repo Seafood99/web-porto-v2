@@ -83,7 +83,7 @@
 		<p class="sub">{project.desc}</p>
 	</header>
 
-	<figure class="gallery">
+	<figure class="gallery" style="view-transition-name: project-cover-{project.slug}">
 		{#each images as img, i}
 			<img
 				src={img}

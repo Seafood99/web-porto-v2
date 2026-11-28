@@ -4,7 +4,95 @@
 
 ---
 
-## 18. Hero Homepage: Komposisi Editorial + Scrim Edge-less, Tanpa Glass Card
+## 20. Halaman Projects: Bento Grid + Animasi Interaktif
+
+**Tanggal**: 2026-11-11
+
+**Keputusan**:
+1. Mengganti index editorial vertikal (Decision #19) dengan **bento grid**:
+   header tipis satu baris (`Selected work.` + 3 statistik count-up: Projects 08, Live sites 05,
+   Years 24–26), grid 4 kolom × baris 212px, gap 14px, radius kartu 22px. Kartu pertama 2×2
+   (featured), kartu kedua 2×1 (wide), enam sisanya 1×1. Tablet 2 kolom; ≤520px 1 kolom dengan
+   tinggi seragam 300px.
+2. Data listing baru di `src/lib/projects.ts` (`ProjectCardData`), diturunkan dari `src/lib/data.ts`
+   supaya deskripsi, tag, dan link tidak pernah berbeda dengan halaman case study. Yang
+   diduplikasi hanya metadata listing (nama tampilan, subtitle, status, jumlah gambar).
+3. Komponen baru `src/lib/components/ProjectCard.svelte`: cover full-bleed, scrim gradient,
+   badge status (Live/Private/Source), tombol panah eksternal (atau lock statis untuk private),
+   reveal deskripsi + chip teknologi saat hover/focus.
+4. Animasi memakai API native (tanpa dependency baru):
+   - entrance stagger 70ms lewat IntersectionObserver + CSS transition pada `li`;
+   - spotlight kursor (`--mx`/`--my`) dan tilt 6.5° lewat rAF + CSS variables;
+   - slideshow screenshot 1.1s (maks 4 gambar) saat hover/focus;
+   - dim sibling 55% + desaturasi;
+   - count-up 1.1s ease-out cubic;
+   - shared-element transition lewat `onNavigate` + `document.startViewTransition`, dengan
+     `view-transition-name: project-cover-<slug>` pada cover kartu dan gallery halaman detail.
+5. `prefers-reduced-motion` mematikan entrance, tilt, slideshow, dan transisi view; `hover: none`
+   menampilkan deskripsi, chip, dan tombol panah secara default tanpa tilt/spotlight.
+6. `public/` di-rebuild karena proyek memakai `adapter-static` (output ikut berubah).
+
+**Asumsi / catatan stack**:
+- Brief menyebut Tailwind CSS dan GSAP "already installed", tetapi `package.json` tidak memuat
+  keduanya. Proyek memakai Svelte 5 + scoped CSS + design token; Tailwind tidak ditambahkan agar
+  tidak merusak visual language. GSAP tidak ditambahkan; semua animasi brief dipenuhi dengan
+  IntersectionObserver, rAF, CSS transition, dan View Transitions API.
+- Fallback GSAP Flip untuk browser tanpa View Transitions tidak dibuat; navigasi jatuh ke
+  perilaku SvelteKit normal (tanpa morph).
+- `WorkCard.svelte` dan `ProjectModal.svelte` kini tidak dipakai halaman projects. File dibiarkan
+  sampai ada keputusan untuk menghapusnya.
+
+**Cara menambah project**: tambah entri di `meta` + `order` pada `src/lib/projects.ts` (nama,
+subtitle, status, jumlah gambar), lalu pastikan slug ada di `src/lib/data.ts`. Tidak perlu
+menyentuh grid: span kartu ditentukan oleh posisi (index 0 featured, index 1 wide).
+
+**Cara tuning animasi**: `MAX_TILT` (6.5°) dan `SLIDE_INTERVAL` (1100ms) di
+`ProjectCard.svelte`; stagger `calc(var(--i) * 70ms)` dan durasi entrance di
+`src/routes/projects/+page.svelte`; durasi count-up `1100ms` di `onMount` halaman; durasi morph
+lewat `::view-transition-group(*)` (460ms).
+
+---
+
+
+**Tanggal**: 2026-11-11
+
+**Keputusan**:
+1. Mengganti pola *pinned horizontal scroll track* di `/projects` (Decision #9) menjadi
+   **index vertikal editorial**: intro hero (kicker, `Selected work.` dua baris dengan baris kedua
+   italic, lede, ledger fakta `Projects / Live sites / Capstone`) diikuti daftar project sebagai
+   `main > section` dengan satu `<ol>`.
+2. `WorkCard.svelte` ditulis ulang menjadi baris project 3 kolom (nomor urut, salinan/tags/aksi,
+   screenshot 16:11). Semua baris memakai arah yang sama (teks kiri, gambar kanan) — tidak
+   bergantian. Di ≤900px menjadi 2 kolom (nomor + copy/media bertumpuk) dan di ≤560px gambar 4:3.
+3. Menghapus ketergantungan pada `ProjectModal` di halaman ini (sebelumnya memang tidak pernah
+   terpicu karena `WorkCard` tidak memanggil `onOpen`). Setiap baris langsung menuju case study
+   `/projects/{slug}/`, dengan tautan eksternal terpisah (`Visit Site` / `Source Code` / `Inquire`).
+4. Menambahkan scrim radial *edge-less* `position: fixed` di `.projects::before`, sama seperti hero
+   home dan halaman about, plus `@keyframes rise` bertahap untuk elemen intro.
+5. Hover: media lift 2px + `scale(1.03)` gambar, disc panah muncul, judul menggaris, panah CTA
+   bergeser 3px; semuanya dimatikan di `prefers-reduced-motion: reduce`. Tidak ada reveal saat
+   scroll dan tidak ada gerakan horizontal.
+6. Project tanpa screenshot (K-Pop classifier) memakai *plate* monogram inisial + label
+   `Private build` + nomor urut, bukan gambar placeholder.
+7. `svelte:head` halaman menambahkan title dan description sendiri.
+
+**Alasan**:
+- Horizontal track + collective hover + modal adalah pola tersendiri yang membuat `/projects`
+  terasa seperti situs lain dibanding `/`, `/about`, dan `/contact` yang editorial. Scroll
+  horizontal juga menyulitkan di HP dan menyembunyikan judul/tags di balik overlay gelap.
+- Index vertikal menampilkan semua project sekaligus (judul, role, deskripsi, stack, aksi), konsisten
+  dengan bahasa visual: `Instrument Serif`, hairline, scrim, dan chip teknologi yang sudah ada.
+- Case study sudah punya rute statis yang bisa dibagikan; modal quick-peek jadi lapisan ganda.
+
+**Konsekuensi**:
+- `WorkCard.svelte` berubah props menjadi `{ project, index }`; `ProjectModal.svelte` kini tidak
+  dipakai di halaman projects (file tetap ada sampai ada keputusan untuk menghapusnya).
+- Menambah divider bawah di `.project-list` dan menghapus `:last-child` di baris (baris adalah
+  anak tunggal `<li>`, sehingga `:last-child` mengenai semua baris).
+- Build static (`bun run build`) harus dijalankan ulang untuk memperbarui output `public/projects`.
+
+---
+
 
 **Tanggal**: 2026-11-09
 
