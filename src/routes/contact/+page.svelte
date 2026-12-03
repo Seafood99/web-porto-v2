@@ -1,14 +1,34 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { socialLinks } from '$lib/data';
 	import ScrollIndicator from '$lib/components/ScrollIndicator.svelte';
 	import ScrollBack from '$lib/components/ScrollBack.svelte';
 
+	let showArrival = $state(false);
 	let name = $state('');
 	let email = $state('');
 	let message = $state('');
 	let emailError = $state('');
 	let isSubmitting = $state(false);
 	let isSuccess = $state(false);
+
+	onMount(() => {
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+		try {
+			if (sessionStorage.getItem('contact-arrival') !== '1') return;
+			sessionStorage.removeItem('contact-arrival');
+		} catch {
+			return;
+		}
+
+		showArrival = true;
+		const timer = setTimeout(() => {
+			showArrival = false;
+		}, 760);
+
+		return () => clearTimeout(timer);
+	});
 
 	// Enforce alphabetical character and space entry only in real-time
 	function handleNameInput(e: Event) {
@@ -62,6 +82,10 @@
 
 <ScrollBack prevRoute="/projects" prevLabel="Projects" />
 
+{#if showArrival}
+	<div class="arrival" aria-hidden="true"></div>
+{/if}
+
 <div class="page">
 	<a href="/projects" class="back">&larr; Back to projects</a>
 	
@@ -69,8 +93,8 @@
 		<div class="contact-info">
 			<header class="hero-section">
 				<span class="kicker">Contact</span>
-				<h1 class="heading">Get in Touch</h1>
-				<p class="sub">Let's build something impactful. Drop a message or connect via social links.</p>
+				<h1 class="heading">Get in touch.</h1>
+				<p class="sub">Send a short brief below, or reach me on LinkedIn and GitHub.</p>
 			</header>
 
 			<ul class="social-links">
@@ -135,7 +159,7 @@
 					{:else if isSuccess}
 						Success! Check Mail Client
 					{:else}
-						Send Message
+						Send message
 					{/if}
 				</button>
 			</form>
@@ -152,6 +176,32 @@
 		max-width: 1200px;
 		margin: 0 auto;
 		padding: 8rem 2rem 0;
+	}
+
+	/* Continuation from the flood scene on /projects. */
+	.arrival {
+		position: fixed;
+		inset: 0;
+		z-index: 60;
+		pointer-events: none;
+		background: #070d18;
+		animation: arrival-out 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+	}
+
+	.arrival::after {
+		content: '';
+		position: absolute;
+		inset: -25%;
+		background: radial-gradient(circle at 50% 62%, rgba(75, 184, 250, 0.32), transparent 62%);
+	}
+
+	@keyframes arrival-out {
+		from {
+			opacity: 1;
+		}
+		to {
+			opacity: 0;
+		}
 	}
 
 	.back {

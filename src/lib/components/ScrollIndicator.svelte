@@ -87,7 +87,7 @@
 	afterNavigate(() => {
 		locked = false;
 		overscroll = 0;
-		armed = false;
+		requestAnimationFrame(checkBottom);
 	});
 
 	onMount(() => {

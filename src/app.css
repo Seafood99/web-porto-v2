@@ -10,6 +10,17 @@ html {
 	scroll-behavior: smooth;
 }
 
+/* Lenis drives scrolling with its own interpolation; native smooth fights it. */
+html.lenis {
+	scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
 :root {
 	--bg: #eaf4fb;
 	--bg-card: #ffffff;

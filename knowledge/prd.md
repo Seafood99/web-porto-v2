@@ -34,7 +34,7 @@ Tujuan: menampilkan skill, project, pengalaman, dan kontak secara profesional da
   - WA: +62 821-2347-3652
   - LinkedIn: https://www.linkedin.com/in/muhammad-dawam-amali-7487ab28b/
   - GitHub: https://github.com/Seafood99/
-  - Website: https://dawamali.vercel.app/
+  - Website: https://dawamali-iota.vercel.app/
 
 ## 5. Skill (dari CV)
 

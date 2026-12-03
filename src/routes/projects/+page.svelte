@@ -4,6 +4,7 @@
 	import { projectCards } from '$lib/projects';
 	import ProjectCard from '$lib/components/ProjectCard.svelte';
 	import ScrollBack from '$lib/components/ScrollBack.svelte';
+	import ContactFlood from '$lib/components/ContactFlood.svelte';
 
 	let gridEl: HTMLElement | undefined = $state();
 	let activeSlug: string | null = $state(null);
@@ -107,7 +108,7 @@
 		<footer class="projects-foot">
 			<p class="foot-note">Full case study included with every project.</p>
 			<a class="foot-link" href="/contact">
-				Contact me
+				Start a conversation
 				<svg
 					width="15"
 					height="15"
@@ -126,6 +127,8 @@
 		</footer>
 	</div>
 </main>
+
+<ContactFlood nextRoute="/contact" />
 
 <style>
 	.projects-page {
