@@ -5,6 +5,7 @@
 	import ProjectCard from '$lib/components/ProjectCard.svelte';
 	import ScrollBack from '$lib/components/ScrollBack.svelte';
 	import ContactFlood from '$lib/components/ContactFlood.svelte';
+	import { transitionTo } from '$lib/pageTransition.svelte';
 
 	let gridEl: HTMLElement | undefined = $state();
 	let activeSlug: string | null = $state(null);
@@ -107,7 +108,7 @@
 
 		<footer class="projects-foot">
 			<p class="foot-note">Full case study included with every project.</p>
-			<a class="foot-link" href="/contact">
+			<a class="foot-link" href="/contact" onclick={(e) => transitionTo('/contact', e)}>
 				Start a conversation
 				<svg
 					width="15"

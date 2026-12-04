@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { transitionTo } from '$lib/pageTransition.svelte';
 
 	let { nextRoute = '/contact' }: { nextRoute?: string } = $props();
 
@@ -33,14 +34,6 @@
 	}
 
 	const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-
-	function markArrival() {
-		try {
-			sessionStorage.setItem('contact-arrival', '1');
-		} catch {
-			// Private mode or storage disabled: navigation still works.
-		}
-	}
 
 	onMount(() => {
 		const media = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -321,7 +314,7 @@
 					class="flood-cta"
 					class:is-ready={isReady}
 					href={nextRoute}
-					onclick={markArrival}
+					onclick={(e) => transitionTo(nextRoute, e)}
 					tabindex={live && !isReady ? -1 : 0}
 				>
 					<span>Start a conversation</span>

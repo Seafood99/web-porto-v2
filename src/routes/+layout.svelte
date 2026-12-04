@@ -5,8 +5,10 @@
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import Lenis from 'lenis';
 	import 'lenis/dist/lenis.css';
+	import { setLenis } from '$lib/scroll';
 	import Navbar from '$lib/components/Navbar.svelte';
 	import ShaderBackground from '$lib/components/ShaderBackground.svelte';
+	import PageTransition from '$lib/components/PageTransition.svelte';
 	import type { Snippet } from 'svelte';
 
 	let { children }: { children: Snippet } = $props();
@@ -42,6 +44,7 @@
 			wheelMultiplier: 0.9,
 			anchors: true
 		});
+		setLenis(lenis);
 
 		const loop = (time: number) => {
 			lenis?.raf(time);
@@ -58,6 +61,7 @@
 			window.removeEventListener('resize', onResize);
 			lenis?.destroy();
 			lenis = undefined;
+			setLenis(undefined);
 		};
 	});
 
@@ -68,3 +72,4 @@
 <Navbar />
 
 {@render children()}
+<PageTransition />

@@ -146,11 +146,22 @@
 		z-index: 50;
 		width: 100%;
 		display: none;
+		transition:
+			translate 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+			opacity 0.35s ease;
 	}
 	@media (min-width: 768px) {
 		.desktop-navbar-wrapper {
 			display: block;
 		}
+	}
+
+	/* Header clears upward while the page transition covers the screen. */
+	:global(html.is-page-transitioning) .desktop-navbar-wrapper,
+	:global(html.is-page-transitioning) .mobile-navbar {
+		translate: 0 -15vh;
+		opacity: 0;
+		pointer-events: none;
 	}
 
 	#navbar {
@@ -206,7 +217,9 @@
 		transition:
 			background-color 0.4s ease,
 			backdrop-filter 0.4s ease,
-			border-color 0.4s ease;
+			border-color 0.4s ease,
+			translate 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+			opacity 0.35s ease;
 	}
 	@media (min-width: 768px) {
 		.mobile-navbar {

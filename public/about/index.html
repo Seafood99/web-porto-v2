@@ -23,25 +23,32 @@
 				} catch (_) {}
 			})();
 		</script>
-		<link href="../_app/immutable/entry/start.CODm_6Mk.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/DfD9MAP2.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/B1ltYoGV.js" rel="modulepreload">
-		<link href="../_app/immutable/entry/app.icu2o2Oj.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/start.Bh46x69E.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/usfarAs2.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DiROElqH.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BSJZimal.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.CttY8HUf.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/Bzak7iHL.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/CnTsDgDd.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/Z9W0yiJX.js" rel="modulepreload">
-		<link href="../_app/immutable/nodes/0.bX08GIPy.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/CZyfUmfC.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/BSWpexVs.js" rel="modulepreload">
-		<link href="../_app/immutable/nodes/3.DkO5Ig_p.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/CVdf472O.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/Boy5wsZq.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/D02GaxPs.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/DiqDc-mO.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Cgv1Yzuw.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BrB8K1ct.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DOCsFwfG.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.VObc0nDB.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/xM1E8Aco.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/B2V2vuQw.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DboZmjOu.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/3.Bc8bDMVu.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DbPqOslf.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/4U9uqTGw.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/C5TUCYqK.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BpHCoev2.js" rel="modulepreload">
 		<style id="svelte-6ms6f">canvas.svelte-6ms6f {position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block;transition:opacity 0.4s ease;}html.dark canvas.svelte-6ms6f {opacity:0.65;}</style><style id="svelte-rfuq4y">
-	/* Desktop navbar: Aceternity-style */.desktop-navbar-wrapper.svelte-rfuq4y {position:fixed;inset:0 0 auto 0;z-index:50;width:100%;display:none;}
+	/* Desktop navbar: Aceternity-style */.desktop-navbar-wrapper.svelte-rfuq4y {position:fixed;inset:0 0 auto 0;z-index:50;width:100%;display:none;transition:translate 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+			opacity 0.35s ease;}
 	@media (min-width: 768px) {.desktop-navbar-wrapper.svelte-rfuq4y {display:block;}
-	}#navbar.svelte-rfuq4y {display:flex;align-items:center;justify-content:space-between;gap:2px;padding:0.5rem 1.5rem;margin:0 auto;width:100%;max-width:100%;background:transparent;box-shadow:none;border-radius:0;border:1px solid transparent;backdrop-filter:none;-webkit-backdrop-filter:none;transform:none;transition:box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+	}
+
+	/* Header clears upward while the page transition covers the screen. */html.is-page-transitioning .desktop-navbar-wrapper.svelte-rfuq4y,
+	html.is-page-transitioning .mobile-navbar.svelte-rfuq4y {translate:0 -15vh;opacity:0;pointer-events:none;}#navbar.svelte-rfuq4y {display:flex;align-items:center;justify-content:space-between;gap:2px;padding:0.5rem 1.5rem;margin:0 auto;width:100%;max-width:100%;background:transparent;box-shadow:none;border-radius:0;border:1px solid transparent;backdrop-filter:none;-webkit-backdrop-filter:none;transform:none;transition:box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
 			border-radius 0.6s cubic-bezier(0.22, 1, 0.36, 1),
 			width 0.6s cubic-bezier(0.22, 1, 0.36, 1),
 			max-width 0.6s cubic-bezier(0.22, 1, 0.36, 1),
@@ -52,7 +59,9 @@
 
 	/* Mobile navbar: simple solid */.mobile-navbar.svelte-rfuq4y {position:fixed;top:0;left:0;z-index:50;width:100%;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid transparent;transition:background-color 0.4s ease,
 			backdrop-filter 0.4s ease,
-			border-color 0.4s ease;}
+			border-color 0.4s ease,
+			translate 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+			opacity 0.35s ease;}
 	@media (min-width: 768px) {.mobile-navbar.svelte-rfuq4y {display:none;}
 	}.mobile-navbar.scrolled.svelte-rfuq4y {background:var(--nav-bg-scrolled);backdrop-filter:blur(16px) saturate(1.8);-webkit-backdrop-filter:blur(16px) saturate(1.8);border-bottom:1px solid var(--border);}.mobile-navbar-inner.svelte-rfuq4y {display:flex;align-items:center;justify-content:space-between;padding:0.75rem 1rem;}.hamburger.svelte-rfuq4y {display:flex;flex-direction:column;justify-content:center;align-items:center;width:40px;height:40px;border-radius:6px;background:transparent;border:none;color:var(--text);cursor:pointer;transition:background 0.2s;position:relative;padding:0;}.hamburger.svelte-rfuq4y:hover {background:var(--hover-bg);}.hamburger.svelte-rfuq4y span {display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);position:absolute;left:50%;transform:translateX(-50%);}.hamburger.svelte-rfuq4y span:nth-child(1) {top:13px;}.hamburger.svelte-rfuq4y span:nth-child(2) {top:19px;}.hamburger.svelte-rfuq4y span:nth-child(3) {top:25px;}.hamburger.open.svelte-rfuq4y span:nth-child(1) {top:19px;transform:translateX(-50%) rotate(45deg);}.hamburger.open.svelte-rfuq4y span:nth-child(2) {opacity:0;transform:translateX(-50%) scaleX(0);}.hamburger.open.svelte-rfuq4y span:nth-child(3) {top:19px;transform:translateX(-50%) rotate(-45deg);}
 
@@ -198,23 +207,103 @@
 	}
 
 	@media (max-width: 600px) {.scroll-next.svelte-oyptsu {min-height:42vh;padding:2rem 1.25rem 3.5rem;}.next-panel.svelte-oyptsu {gap:1.1rem;padding:0.8rem 0.8rem 0.8rem 1.35rem;}.ring.svelte-oyptsu {width:40px;height:40px;}
+	}</style><style id="svelte-1sgpos4">.arrival.svelte-1sgpos4 {position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;pointer-events:all;background:radial-gradient(90% 70% at 50% 55%, rgba(75, 184, 250, 0.4), transparent 62%),
+			linear-gradient(155deg, var(--blue-700) 0%, #0a1c3a 60%, #06101f 100%);will-change:clip-path, opacity;
+		animation: svelte-1sgpos4-arrival-cycle 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;}.arrival-glow.svelte-1sgpos4 {position:absolute;left:50%;top:50%;width:130vw;height:130vw;transform:translate(-50%, -50%);border-radius:50%;background:radial-gradient(circle, rgba(75, 184, 250, 0.35) 0%, transparent 62%);filter:blur(40px);
+		animation: svelte-1sgpos4-glow-in 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;}.arrival-lines.svelte-1sgpos4 {position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:0.04em;width:100%;padding:0 1.25rem;font-family:'Instrument Serif', Georgia, serif;font-weight:400;font-size:clamp(2.75rem, 8vw, 7rem);line-height:0.98;letter-spacing:-0.03em;color:#f5f9ff;text-align:center;}.arrival-line.svelte-1sgpos4 {display:block;will-change:transform, opacity;}.arrival-line--top.svelte-1sgpos4 {transform-origin:center bottom;
+		animation: svelte-1sgpos4-rise-top 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;}.arrival-line--bottom.svelte-1sgpos4 {font-style:italic;padding-left:0.06em;transform-origin:center top;
+		animation: svelte-1sgpos4-rise-bottom 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;}
+
+	@keyframes svelte-1sgpos4-rise-top {
+		0% {
+			opacity: 0;
+			transform: translateY(-52vh) scale(2.2);
+		}
+		42% {
+			opacity: 1;
+			transform: translateY(0) scale(1);
+		}
+		64% {
+			opacity: 1;
+			transform: translateY(0) scale(1);
+		}
+		100% {
+			opacity: 0;
+			transform: translateY(-8vh) scale(1.15);
+		}
+	}
+
+	@keyframes svelte-1sgpos4-rise-bottom {
+		0% {
+			opacity: 0;
+			transform: translateY(52vh) scale(2.2);
+		}
+		42% {
+			opacity: 1;
+			transform: translateY(0) scale(1);
+		}
+		64% {
+			opacity: 1;
+			transform: translateY(0) scale(1);
+		}
+		100% {
+			opacity: 0;
+			transform: translateY(8vh) scale(1.15);
+		}
+	}
+
+	@keyframes svelte-1sgpos4-glow-in {
+		0% {
+			opacity: 0;
+			transform: translate(-50%, -50%) scale(0.7);
+		}
+		45% {
+			opacity: 1;
+			transform: translate(-50%, -50%) scale(1);
+		}
+		100% {
+			opacity: 0.4;
+			transform: translate(-50%, -50%) scale(1.35);
+		}
+	}
+
+	@keyframes svelte-1sgpos4-arrival-cycle {
+		0% {
+			opacity: 1;
+			clip-path: circle(0% at 50% 62%);
+		}
+		24% {
+			opacity: 1;
+			clip-path: circle(142% at 50% 56%);
+		}
+		68% {
+			opacity: 1;
+			clip-path: circle(142% at 50% 56%);
+		}
+		100% {
+			opacity: 0;
+			clip-path: circle(168% at 50% 56%);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {.arrival.svelte-1sgpos4 {display:none;}
 	}</style>
 		<link href="../_app/immutable/assets/0.CkpLd_Eq.css" rel="stylesheet">
 	</head>
 	<body data-sveltekit-preload-data="hover">
-		<div style="display: contents"><!--[--><!--[0--><!--[--><canvas id="shader-bg" class="svelte-6ms6f"></canvas><!----> <div class="desktop-navbar-wrapper svelte-rfuq4y"><nav id="navbar" class="svelte-rfuq4y"><a href="/" class="menu-logo svelte-rfuq4y" aria-label="Home"><div class="menu-avatar svelte-rfuq4y"><span class="svelte-rfuq4y">M</span> <div class="menu-avatar-shine svelte-rfuq4y" aria-hidden="true"></div></div></a> <div class="menu__inner svelte-rfuq4y" id="primary-menu"><a href="/about" class="nav-link svelte-rfuq4y"><span class="svelte-rfuq4y">About</span></a> <a href="/projects" class="nav-link svelte-rfuq4y"><span class="svelte-rfuq4y">Projects</span></a> <a href="/contact" class="nav-link svelte-rfuq4y"><span class="svelte-rfuq4y">Contact</span></a> <button class="mode-toggle svelte-rfuq4y" type="button" aria-label="Toggle dark mode"><svg class="icon-sun svelte-rfuq4y" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" class="svelte-rfuq4y"></circle><path d="M12 2v2m0 16v2m-10-10h2m16 0h2m-2.93-7.07l-1.41 1.41M5.64 17.66l-1.41 1.41M17.66 5.64l1.41-1.41M6.34 17.66l-1.41 1.41" class="svelte-rfuq4y"></path></svg> <svg class="icon-moon svelte-rfuq4y" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" class="svelte-rfuq4y"></path></svg></button></div></nav></div> <nav class="mobile-navbar svelte-rfuq4y" aria-label="Primary navigation"><div class="mobile-navbar-inner svelte-rfuq4y"><a href="/" class="menu-logo svelte-rfuq4y"><div class="menu-avatar svelte-rfuq4y"><span class="svelte-rfuq4y">M</span> <div class="menu-avatar-shine svelte-rfuq4y" aria-hidden="true"></div></div></a> <button class="hamburger svelte-rfuq4y" type="button" aria-label="Toggle menu"><span class="svelte-rfuq4y"></span> <span class="svelte-rfuq4y"></span> <span class="svelte-rfuq4y"></span></button></div></nav> <!--[-1--><!--]--><!----> <!--[--><section class="scroll-back svelte-ya492e" style="--progress: 0"><div class="back-panel svelte-ya492e"><span class="ring svelte-ya492e" aria-hidden="true"><svg viewBox="0 0 60 60" class="svelte-ya492e"><circle class="ring-track svelte-ya492e" cx="30" cy="30" r="26"></circle><circle class="ring-fill svelte-ya492e" cx="30" cy="30" r="26"></circle></svg> <svg class="arrow svelte-ya492e" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5" class="svelte-ya492e"></line><polyline points="5 12 12 5 19 12" class="svelte-ya492e"></polyline></svg></span> <span class="text svelte-ya492e"><span class="kicker svelte-ya492e">Back to</span> <span class="label svelte-ya492e">Home</span></span></div></section><!----> <main class="about svelte-cwls5q"><section class="scene svelte-z3p5uf" style="--hold:2.8;--drum-fs:64px;--drum-r:294px;--drum-persp:735px;--drum-step:12.7deg;--drum-y:504px" aria-labelledby="drum-title"><div class="scene-stage svelte-z3p5uf"><header class="drum-head svelte-z3p5uf" style="opacity:1;transform:translateX(-50%) translateY(0px)"><p class="kicker svelte-z3p5uf">Career timeline · 2022 — now</p> <!----><h1 class="drum-title svelte-z3p5uf" id="drum-title"><!--[--><span class="svelte-z3p5uf italic">How I got here.</span><!--]--><!----></h1><!----> <!--[-1--><!--]--></header><!----> <!--[-1--><div class="drum-window svelte-z3p5uf" aria-hidden="true"><span class="drum-glow svelte-z3p5uf"></span> <span class="drum-rule drum-rule--top svelte-z3p5uf"></span> <span class="drum-rule drum-rule--bottom svelte-z3p5uf"></span> <span class="drum-pointer drum-pointer--left svelte-z3p5uf"></span> <span class="drum-pointer drum-pointer--right svelte-z3p5uf"></span></div> <div class="drum-view svelte-z3p5uf" aria-hidden="true"><ol class="drum svelte-z3p5uf" style="--drum-turn:0deg"><!--[--><li class="drum-item svelte-z3p5uf" style="--i:0;--drum-o:1;--drum-lit:1"><span class="drum-name svelte-z3p5uf">Informatics degree</span></li><li class="drum-item svelte-z3p5uf" style="--i:1;--drum-o:0.8619565217391305;--drum-lit:0"><span class="drum-name svelte-z3p5uf">Frontend bootcamp</span></li><li class="drum-item svelte-z3p5uf" style="--i:2;--drum-o:0.7239130434782609;--drum-lit:0"><span class="drum-name svelte-z3p5uf">Cloud cohort</span></li><li class="drum-item svelte-z3p5uf" style="--i:3;--drum-o:0.5858695652173913;--drum-lit:0"><span class="drum-name svelte-z3p5uf">Nutrify landing page</span></li><li class="drum-item svelte-z3p5uf" style="--i:4;--drum-o:0.4478260869565218;--drum-lit:0"><span class="drum-name svelte-z3p5uf">Lab instructor</span></li><li class="drum-item svelte-z3p5uf" style="--i:5;--drum-o:0.3097826086956522;--drum-lit:0"><span class="drum-name svelte-z3p5uf">Fan platform</span></li><li class="drum-item svelte-z3p5uf" style="--i:6;--drum-o:0.17173913043478273;--drum-lit:0"><span class="drum-name svelte-z3p5uf">Event platform</span></li><li class="drum-item svelte-z3p5uf" style="--i:7;--drum-o:0.033695652173913127;--drum-lit:0"><span class="drum-name svelte-z3p5uf">E-commerce build</span></li><li class="drum-item svelte-z3p5uf" style="--i:8;--drum-o:0;--drum-lit:0"><span class="drum-name svelte-z3p5uf">Dormitory system</span></li><li class="drum-item svelte-z3p5uf" style="--i:9;--drum-o:0;--drum-lit:0"><span class="drum-name svelte-z3p5uf">Company profile</span></li><!--]--></ol></div> <div class="drum-readout svelte-z3p5uf" aria-hidden="true"><p class="drum-count svelte-z3p5uf"><span class="drum-count-now svelte-z3p5uf">01</span> <span class="drum-count-of">/ 10</span></p> <div class="drum-context svelte-z3p5uf"><p class="drum-when svelte-z3p5uf"><span class="drum-kind svelte-z3p5uf">education</span> <span class="drum-date">2022 — 2026 · GPA 3.60</span></p> <p class="drum-org svelte-z3p5uf">Universitas Amikom Yogyakarta</p> <p class="drum-desc svelte-z3p5uf">Where it started. Focus on software engineering, cloud computing, and web technologies.</p></div></div> <div class="sr-only svelte-z3p5uf"><h2>Chapters</h2> <ol><!--[--><li><p>Informatics degree</p> <p>Universitas Amikom Yogyakarta · 2022 — 2026 · GPA 3.60</p> <p>Where it started. Focus on software engineering, cloud computing, and web technologies.</p></li><li><p>Frontend bootcamp</p> <p>Neuversity School of Software Engineering · Jun 2024 — Dec 2024</p> <p>Advanced frontend engineering and the modern JavaScript ecosystem.</p></li><li><p>Cloud cohort</p> <p>Bangkit Academy — Google, Tokopedia, Gojek &amp; Traveloka · Sep 2024 — Jan 2025</p> <p>Architected and deployed the RESTful API for "Wise" (AI wound identification), containerized with Docker on Google Cloud Run at 99.9% uptime. Capstone selected for distinction.</p></li><li><p>Nutrify landing page</p> <p>Health Food Brand · Mar 2025 — Apr 2025</p> <p>Engineered a high-performance landing page with Svelte and Tailwind CSS, achieving a perfect Lighthouse performance score for a business innovation competition.</p></li><li><p>Lab instructor</p> <p>OS &amp; Web Programming · Mar 2025 — Aug 2025</p> <p>Mentored 100+ students per semester in Linux Kernel programming, memory management, and full-stack web dev. Managed 20+ lab modules and acted as substitute lecturer.</p></li><li><p>Fan platform</p> <p>Fan Engagement Platform · Jan 2026 — May 2026</p> <p>Engineered &amp; deployed a production fan platform (admin.bcsxpss.com) using Next.js and Strapi, orchestrating Docker multi-stage builds and GitHub Actions CI/CD on a VPS.</p></li><li><p>Event platform</p> <p>Event Management Platform · Feb 2026 — Apr 2026</p> <p>Built Laravel APIs and admin CMS features for events, guest stars, media uploads and contact inbox, integrated with a Next.js frontend.</p></li><li><p>E-commerce build</p> <p>Laravel 13 + Next.js 14 · Apr 2026 — May 2026</p> <p>Contributed to a private e-commerce platform with Xendit payment integration — cart, checkout, order lookup, coupon validation, and admin role checks.</p></li><li><p>Dormitory system</p> <p>Dormitory Information System · Jun 2026</p> <p>Built a dormitory information system with FastAPI REST API, JWT admin panel, Three.js interactive background, WhatsApp report templates, and systemd + Nginx deployment on Ubuntu VPS.</p></li><li><p>Company profile</p> <p>Company Profile &amp; CMS · Jun 2026 — Present</p> <p>Built a full-stack company profile website with integrated CMS admin panel, PostgreSQL schema with Drizzle ORM, Better Auth-based admin auth, and a bilingual (ID/EN) SvelteKit frontend.</p></li><!--]--></ol></div><!--]--></div></section><!----></main> <section class="scroll-next svelte-oyptsu"><a class="next-panel svelte-oyptsu" href="/projects" style="--progress: 0"><span class="text svelte-oyptsu"><span class="kicker svelte-oyptsu">Next</span> <span class="label svelte-oyptsu">Projects</span></span> <span class="ring svelte-oyptsu" aria-hidden="true"><svg viewBox="0 0 60 60" class="svelte-oyptsu"><circle class="ring-track svelte-oyptsu" cx="30" cy="30" r="26"></circle><circle class="ring-fill svelte-oyptsu" cx="30" cy="30" r="26"></circle></svg> <svg class="arrow svelte-oyptsu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" class="svelte-oyptsu"></line><polyline points="19 12 12 19 5 12" class="svelte-oyptsu"></polyline></svg></span></a></section><!----><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+		<div style="display: contents"><!--[--><!--[0--><!--[--><canvas id="shader-bg" class="svelte-6ms6f"></canvas><!----> <div class="desktop-navbar-wrapper svelte-rfuq4y"><nav id="navbar" class="svelte-rfuq4y"><a href="/" class="menu-logo svelte-rfuq4y" aria-label="Home"><div class="menu-avatar svelte-rfuq4y"><span class="svelte-rfuq4y">M</span> <div class="menu-avatar-shine svelte-rfuq4y" aria-hidden="true"></div></div></a> <div class="menu__inner svelte-rfuq4y" id="primary-menu"><a href="/about" class="nav-link svelte-rfuq4y"><span class="svelte-rfuq4y">About</span></a> <a href="/projects" class="nav-link svelte-rfuq4y"><span class="svelte-rfuq4y">Projects</span></a> <a href="/contact" class="nav-link svelte-rfuq4y"><span class="svelte-rfuq4y">Contact</span></a> <button class="mode-toggle svelte-rfuq4y" type="button" aria-label="Toggle dark mode"><svg class="icon-sun svelte-rfuq4y" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" class="svelte-rfuq4y"></circle><path d="M12 2v2m0 16v2m-10-10h2m16 0h2m-2.93-7.07l-1.41 1.41M5.64 17.66l-1.41 1.41M17.66 5.64l1.41-1.41M6.34 17.66l-1.41 1.41" class="svelte-rfuq4y"></path></svg> <svg class="icon-moon svelte-rfuq4y" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" class="svelte-rfuq4y"></path></svg></button></div></nav></div> <nav class="mobile-navbar svelte-rfuq4y" aria-label="Primary navigation"><div class="mobile-navbar-inner svelte-rfuq4y"><a href="/" class="menu-logo svelte-rfuq4y"><div class="menu-avatar svelte-rfuq4y"><span class="svelte-rfuq4y">M</span> <div class="menu-avatar-shine svelte-rfuq4y" aria-hidden="true"></div></div></a> <button class="hamburger svelte-rfuq4y" type="button" aria-label="Toggle menu"><span class="svelte-rfuq4y"></span> <span class="svelte-rfuq4y"></span> <span class="svelte-rfuq4y"></span></button></div></nav> <!--[-1--><!--]--><!----> <!--[--><section class="scroll-back svelte-ya492e" style="--progress: 0"><div class="back-panel svelte-ya492e"><span class="ring svelte-ya492e" aria-hidden="true"><svg viewBox="0 0 60 60" class="svelte-ya492e"><circle class="ring-track svelte-ya492e" cx="30" cy="30" r="26"></circle><circle class="ring-fill svelte-ya492e" cx="30" cy="30" r="26"></circle></svg> <svg class="arrow svelte-ya492e" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5" class="svelte-ya492e"></line><polyline points="5 12 12 5 19 12" class="svelte-ya492e"></polyline></svg></span> <span class="text svelte-ya492e"><span class="kicker svelte-ya492e">Back to</span> <span class="label svelte-ya492e">Home</span></span></div></section><!----> <main class="about svelte-cwls5q"><section class="scene svelte-z3p5uf" style="--hold:2.8;--drum-fs:64px;--drum-r:294px;--drum-persp:735px;--drum-step:12.7deg;--drum-y:504px" aria-labelledby="drum-title"><div class="scene-stage svelte-z3p5uf"><header class="drum-head svelte-z3p5uf" style="opacity:1;transform:translateX(-50%) translateY(0px)"><p class="kicker svelte-z3p5uf">Career timeline · 2022 — now</p> <!----><h1 class="drum-title svelte-z3p5uf" id="drum-title"><!--[--><span class="svelte-z3p5uf italic">How I got here.</span><!--]--><!----></h1><!----> <!--[-1--><!--]--></header><!----> <!--[-1--><div class="drum-window svelte-z3p5uf" aria-hidden="true"><span class="drum-glow svelte-z3p5uf"></span> <span class="drum-rule drum-rule--top svelte-z3p5uf"></span> <span class="drum-rule drum-rule--bottom svelte-z3p5uf"></span> <span class="drum-pointer drum-pointer--left svelte-z3p5uf"></span> <span class="drum-pointer drum-pointer--right svelte-z3p5uf"></span></div> <div class="drum-view svelte-z3p5uf" aria-hidden="true"><ol class="drum svelte-z3p5uf" style="--drum-turn:0deg"><!--[--><li class="drum-item svelte-z3p5uf" style="--i:0;--drum-o:1;--drum-lit:1"><span class="drum-name svelte-z3p5uf">Informatics degree</span></li><li class="drum-item svelte-z3p5uf" style="--i:1;--drum-o:0.8619565217391305;--drum-lit:0"><span class="drum-name svelte-z3p5uf">Frontend bootcamp</span></li><li class="drum-item svelte-z3p5uf" style="--i:2;--drum-o:0.7239130434782609;--drum-lit:0"><span class="drum-name svelte-z3p5uf">Cloud cohort</span></li><li class="drum-item svelte-z3p5uf" style="--i:3;--drum-o:0.5858695652173913;--drum-lit:0"><span class="drum-name svelte-z3p5uf">Nutrify landing page</span></li><li class="drum-item svelte-z3p5uf" style="--i:4;--drum-o:0.4478260869565218;--drum-lit:0"><span class="drum-name svelte-z3p5uf">Lab instructor</span></li><li class="drum-item svelte-z3p5uf" style="--i:5;--drum-o:0.3097826086956522;--drum-lit:0"><span class="drum-name svelte-z3p5uf">Fan platform</span></li><li class="drum-item svelte-z3p5uf" style="--i:6;--drum-o:0.17173913043478273;--drum-lit:0"><span class="drum-name svelte-z3p5uf">Event platform</span></li><li class="drum-item svelte-z3p5uf" style="--i:7;--drum-o:0.033695652173913127;--drum-lit:0"><span class="drum-name svelte-z3p5uf">E-commerce build</span></li><li class="drum-item svelte-z3p5uf" style="--i:8;--drum-o:0;--drum-lit:0"><span class="drum-name svelte-z3p5uf">Dormitory system</span></li><li class="drum-item svelte-z3p5uf" style="--i:9;--drum-o:0;--drum-lit:0"><span class="drum-name svelte-z3p5uf">Company profile</span></li><!--]--></ol></div> <div class="drum-readout svelte-z3p5uf" aria-hidden="true"><p class="drum-count svelte-z3p5uf"><span class="drum-count-now svelte-z3p5uf">01</span> <span class="drum-count-of">/ 10</span></p> <div class="drum-context svelte-z3p5uf"><p class="drum-when svelte-z3p5uf"><span class="drum-kind svelte-z3p5uf">education</span> <span class="drum-date">2022 — 2026 · GPA 3.60</span></p> <p class="drum-org svelte-z3p5uf">Universitas Amikom Yogyakarta</p> <p class="drum-desc svelte-z3p5uf">Where it started. Focus on software engineering, cloud computing, and web technologies.</p></div></div> <div class="sr-only svelte-z3p5uf"><h2>Chapters</h2> <ol><!--[--><li><p>Informatics degree</p> <p>Universitas Amikom Yogyakarta · 2022 — 2026 · GPA 3.60</p> <p>Where it started. Focus on software engineering, cloud computing, and web technologies.</p></li><li><p>Frontend bootcamp</p> <p>Neuversity School of Software Engineering · Jun 2024 — Dec 2024</p> <p>Advanced frontend engineering and the modern JavaScript ecosystem.</p></li><li><p>Cloud cohort</p> <p>Bangkit Academy — Google, Tokopedia, Gojek &amp; Traveloka · Sep 2024 — Jan 2025</p> <p>Architected and deployed the RESTful API for "Wise" (AI wound identification), containerized with Docker on Google Cloud Run at 99.9% uptime. Capstone selected for distinction.</p></li><li><p>Nutrify landing page</p> <p>Health Food Brand · Mar 2025 — Apr 2025</p> <p>Engineered a high-performance landing page with Svelte and Tailwind CSS, achieving a perfect Lighthouse performance score for a business innovation competition.</p></li><li><p>Lab instructor</p> <p>OS &amp; Web Programming · Mar 2025 — Aug 2025</p> <p>Mentored 100+ students per semester in Linux Kernel programming, memory management, and full-stack web dev. Managed 20+ lab modules and acted as substitute lecturer.</p></li><li><p>Fan platform</p> <p>Fan Engagement Platform · Jan 2026 — May 2026</p> <p>Engineered &amp; deployed a production fan platform (admin.bcsxpss.com) using Next.js and Strapi, orchestrating Docker multi-stage builds and GitHub Actions CI/CD on a VPS.</p></li><li><p>Event platform</p> <p>Event Management Platform · Feb 2026 — Apr 2026</p> <p>Built Laravel APIs and admin CMS features for events, guest stars, media uploads and contact inbox, integrated with a Next.js frontend.</p></li><li><p>E-commerce build</p> <p>Laravel 13 + Next.js 14 · Apr 2026 — May 2026</p> <p>Contributed to a private e-commerce platform with Xendit payment integration — cart, checkout, order lookup, coupon validation, and admin role checks.</p></li><li><p>Dormitory system</p> <p>Dormitory Information System · Jun 2026</p> <p>Built a dormitory information system with FastAPI REST API, JWT admin panel, Three.js interactive background, WhatsApp report templates, and systemd + Nginx deployment on Ubuntu VPS.</p></li><li><p>Company profile</p> <p>Company Profile &amp; CMS · Jun 2026 — Present</p> <p>Built a full-stack company profile website with integrated CMS admin panel, PostgreSQL schema with Drizzle ORM, Better Auth-based admin auth, and a bilingual (ID/EN) SvelteKit frontend.</p></li><!--]--></ol></div><!--]--></div></section><!----></main> <section class="scroll-next svelte-oyptsu"><a class="next-panel svelte-oyptsu" href="/projects" style="--progress: 0"><span class="text svelte-oyptsu"><span class="kicker svelte-oyptsu">Next</span> <span class="label svelte-oyptsu">Projects</span></span> <span class="ring svelte-oyptsu" aria-hidden="true"><svg viewBox="0 0 60 60" class="svelte-oyptsu"><circle class="ring-track svelte-oyptsu" cx="30" cy="30" r="26"></circle><circle class="ring-fill svelte-oyptsu" cx="30" cy="30" r="26"></circle></svg> <svg class="arrow svelte-oyptsu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" class="svelte-oyptsu"></line><polyline points="19 12 12 19 5 12" class="svelte-oyptsu"></polyline></svg></span></a></section><!----><!--]--><!----> <!--[-1--><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
 			
 			<script>
 				{
-					__sveltekit_ah63ld = {
+					__sveltekit_19zr81f = {
 						base: new URL("..", location).pathname.slice(0, -1)
 					};
 
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("../_app/immutable/entry/start.CODm_6Mk.js"),
-						import("../_app/immutable/entry/app.icu2o2Oj.js")
+						import("../_app/immutable/entry/start.Bh46x69E.js"),
+						import("../_app/immutable/entry/app.CttY8HUf.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element, {
 							node_ids: [0, 3],
