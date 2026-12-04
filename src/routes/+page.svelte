@@ -4,11 +4,11 @@
 	import ScrollIndicator from '$lib/components/ScrollIndicator.svelte';
 </script>
 
-<div class="home">
+<main class="home">
 	<Hero />
 	<Footer />
 	<ScrollIndicator nextRoute="/about" nextLabel="About" />
-</div>
+</main>
 
 <style>
 	.home {

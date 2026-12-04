@@ -282,11 +282,28 @@
 		const onMediaChange = () => syncMotion();
 		media.addEventListener?.('change', onMediaChange);
 
+		// The dynamic viewport changes as the mobile toolbar shows/hides; re-measure so
+		// the pinned progress stays consistent with the new stage height. Throttle to one
+		// rAF per frame — visualViewport fires rapidly during the toolbar animation and
+		// measure() reads layout, so calling it per event would cause layout thrash.
+		const vv = window.visualViewport;
+		let viewportRaf = 0;
+		const onViewportChange = () => {
+			if (viewportRaf) return;
+			viewportRaf = requestAnimationFrame(() => {
+				viewportRaf = 0;
+				onResize();
+			});
+		};
+		vv?.addEventListener('resize', onViewportChange);
+
 		return () => {
 			observer?.disconnect();
 			window.removeEventListener('scroll', onScroll);
 			window.removeEventListener('resize', onResize);
 			media.removeEventListener?.('change', onMediaChange);
+			cancelAnimationFrame(viewportRaf);
+			vv?.removeEventListener('resize', onViewportChange);
 		};
 	});
 </script>
@@ -390,7 +407,7 @@
 		position: relative;
 		z-index: 1;
 		min-height: 100vh;
-		min-height: 100svh;
+		min-height: 100dvh;
 		background: var(--flood-night);
 		color: var(--flood-key);
 	}
@@ -407,17 +424,20 @@
 		display: grid;
 		place-items: center;
 		min-height: 100vh;
-		min-height: 100svh;
+		min-height: 100dvh;
 		overflow: clip;
 		isolation: isolate;
 		background: transparent;
 	}
 
+	/* Size the pinned stage to the *dynamic* viewport. With 100svh the stage stays at
+	   the toolbar-visible height, so when the mobile toolbar hides the viewport grows
+	   and a strip of background shows at the bottom. dvh tracks the real visible area. */
 	.flood.is-live .flood-stage {
 		position: sticky;
 		top: 0;
 		height: 100vh;
-		height: 100svh;
+		height: 100dvh;
 		min-height: 0;
 		contain: layout paint;
 	}

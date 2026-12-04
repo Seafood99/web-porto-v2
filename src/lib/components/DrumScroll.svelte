@@ -98,6 +98,19 @@
 
 		window.addEventListener('scroll', onScroll, { passive: true });
 		window.addEventListener('resize', onResize, { passive: true });
+		// Toolbar show/hide on mobile changes the visual viewport (and stage height)
+		// without always firing window resize — re-measure so the drum stays aligned.
+		// Throttled to one rAF: the event fires rapidly during the toolbar animation and
+		// measure() reads layout.
+		let viewportRaf = 0;
+		const onViewportChange = () => {
+			if (viewportRaf) return;
+			viewportRaf = requestAnimationFrame(() => {
+				viewportRaf = 0;
+				onResize();
+			});
+		};
+		window.visualViewport?.addEventListener('resize', onViewportChange);
 
 		let ro: ResizeObserver | undefined;
 		if (typeof ResizeObserver !== 'undefined' && stageEl) {
@@ -111,6 +124,8 @@
 		return () => {
 			window.removeEventListener('scroll', onScroll);
 			window.removeEventListener('resize', onResize);
+			cancelAnimationFrame(viewportRaf);
+			window.visualViewport?.removeEventListener('resize', onViewportChange);
 			ro?.disconnect();
 		};
 	});
@@ -224,11 +239,13 @@
 		height: calc((var(--hold, 2.8) + 1) * 100svh);
 	}
 
+	/* Track the dynamic viewport so the pinned stage always fills the visible area
+	   even as the mobile toolbar shows/hides (100svh left a strip at the bottom). */
 	.scene-stage {
 		position: sticky;
 		top: 0;
 		height: 100vh;
-		height: 100svh;
+		height: 100dvh;
 		overflow: clip;
 	}
 

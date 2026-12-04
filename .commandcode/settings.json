@@ -5,7 +5,8 @@
       "Shell(cp:*)",
       "Shell(COMMANDCODE_SCRATCHPAD= node ./.verify-scrim.tmp.mjs)",
       "Shell(rm:*)",
-      "Shell(bun:*)"
+      "Shell(bun:*)",
+      "Shell(git status --short; echo \"---LOG---\"; git log --oneline -3; echo \"---PW---\"; ls playwright.config.* 2>/dev/null; find . -path ./node_modules -prune -o -name \"*.spec.ts\" -print 2>/dev/null | head; echo \"---TESTS DIR---\"; ls tests 2>/dev/null e2e 2>/dev/null)"
     ],
     "deny": [],
     "defaultMode": "default"
