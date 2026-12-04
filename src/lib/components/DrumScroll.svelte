@@ -42,7 +42,7 @@
 	const sel = $derived(
 		Math.min(total - 1, Math.max(0, Math.round(drumP * (total - 1))))
 	);
-	const turn = $derived(drumP * (total - 1) * geo.step);
+	const turn = $derived(sel * geo.step);
 
 	// The head leads the drum on load, then hands the screen over as the drum turns.
 	const headOpacity = $derived(Math.max(0, Math.min(1, 1 - drumP / 0.16)));
@@ -334,6 +334,7 @@
 		list-style: none;
 		transform-style: preserve-3d;
 		transform: translateZ(calc(var(--drum-r, 300px) * -1)) rotateX(var(--drum-turn, 0deg));
+		transition: transform 0.28s cubic-bezier(0.22, 1.15, 0.36, 1);
 		will-change: transform;
 	}
 
@@ -353,6 +354,7 @@
 		transform: rotateX(calc(var(--i, 0) * var(--drum-step, 13deg) * -1))
 			translateZ(var(--drum-r, 300px));
 		opacity: var(--drum-o, 0);
+		transition: opacity 0.22s ease-out;
 		backface-visibility: hidden;
 	}
 
