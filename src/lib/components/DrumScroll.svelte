@@ -63,6 +63,32 @@
 		geo = { fs, r, step, persp: r * 2.5, y: h * 0.56 };
 	}
 
+	function scrollToStation(index: number) {
+		if (!sceneEl || total <= 1) return;
+		const clamped = Math.min(total - 1, Math.max(0, index));
+		const stageHeight = stageEl?.clientHeight || window.innerHeight;
+		const scrollable = sceneEl.offsetHeight - stageHeight;
+		if (scrollable <= 0) return;
+
+		const rect = sceneEl.getBoundingClientRect();
+		const sceneTop = window.scrollY + rect.top;
+		const targetProgress = (clamped / (total - 1)) * 0.82;
+		window.scrollTo({
+			top: sceneTop + targetProgress * scrollable,
+			behavior: reduced ? 'auto' : 'smooth'
+		});
+	}
+
+	function onKeyDown(e: KeyboardEvent) {
+		if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+			e.preventDefault();
+			scrollToStation(sel + 1);
+		} else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+			e.preventDefault();
+			scrollToStation(sel - 1);
+		}
+	}
+
 	function update() {
 		if (!sceneEl) return;
 		const rect = sceneEl.getBoundingClientRect();
@@ -183,7 +209,13 @@
 				<span class="drum-pointer drum-pointer--right"></span>
 			</div>
 
-			<div class="drum-view" aria-hidden="true">
+			<div
+				class="drum-view"
+				role="listbox"
+				aria-label="Journey stations"
+				tabindex="0"
+				onkeydown={onKeyDown}
+			>
 				<ol
 					class="drum"
 					style={`--drum-turn:${turn}deg`}
@@ -191,27 +223,51 @@
 					{#each items as item, i}
 						<li
 							class="drum-item"
+							role="option"
+							aria-selected={i === sel}
 							style={`--i:${i};--drum-o:${itemOpacity(i)};--drum-lit:${i === sel ? 1 : 0}`}
 						>
-							<span class="drum-name">{item.name}</span>
+							<button
+								type="button"
+								class="drum-name"
+								onclick={() => scrollToStation(i)}
+							>
+								{item.name}
+							</button>
 						</li>
 					{/each}
 				</ol>
 			</div>
 
+			<div class="drum-dots" aria-label="Station progress">
+				{#each items as item, i}
+					<button
+						type="button"
+						class="drum-dot"
+						class:is-active={i === sel}
+						aria-label={`Jump to ${item.name}`}
+						onclick={() => scrollToStation(i)}
+					></button>
+				{/each}
+			</div>
+
 			<div class="drum-readout" aria-hidden="true">
 				<p class="drum-count">
-					<span class="drum-count-now">{String(sel + 1).padStart(2, '0')}</span>
+					{#key sel}
+						<span class="drum-count-now drum-tick">{String(sel + 1).padStart(2, '0')}</span>
+					{/key}
 					<span class="drum-count-of"> / {String(total).padStart(2, '0')}</span>
 				</p>
-				<div class="drum-context">
-					<p class="drum-when">
-						<span class="drum-kind">{items[sel]?.kind ?? ''}</span>
-						<span class="drum-date">{items[sel]?.date ?? ''}</span>
-					</p>
-					<p class="drum-org">{items[sel]?.org ?? ''}</p>
-					<p class="drum-desc">{items[sel]?.detail ?? ''}</p>
-				</div>
+				{#key sel}
+					<div class="drum-context drum-tick">
+						<p class="drum-when">
+							<span class="drum-kind">{items[sel]?.kind ?? ''}</span>
+							<span class="drum-date">{items[sel]?.date ?? ''}</span>
+						</p>
+						<p class="drum-org">{items[sel]?.org ?? ''}</p>
+						<p class="drum-desc">{items[sel]?.detail ?? ''}</p>
+					</div>
+				{/key}
 			</div>
 
 			<div class="sr-only">
@@ -360,8 +416,74 @@
 
 	.drum-name {
 		display: inline-block;
+		background: none;
+		border: 0;
+		padding: 0;
+		font: inherit;
+		letter-spacing: inherit;
+		line-height: inherit;
+		cursor: pointer;
 		color: color-mix(in srgb, var(--blue-700) calc(var(--drum-lit, 0) * 100%), var(--text));
 		transition: color 0.25s ease;
+	}
+
+	.drum-name:focus-visible {
+		outline: 2px solid var(--blue-600);
+		outline-offset: 4px;
+		border-radius: 4px;
+	}
+
+	.drum-dots {
+		position: absolute;
+		right: var(--gutter);
+		top: var(--drum-y, 50%);
+		transform: translateY(-50%);
+		z-index: 4;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.drum-dot {
+		width: 6px;
+		height: 6px;
+		padding: 0;
+		border: 0;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--text) 24%, transparent);
+		cursor: pointer;
+		transition:
+			transform 0.22s cubic-bezier(0.22, 1.15, 0.36, 1),
+			background-color 0.22s ease;
+	}
+
+	.drum-dot:hover {
+		background: color-mix(in srgb, var(--text) 55%, transparent);
+		transform: scale(1.25);
+	}
+
+	.drum-dot.is-active {
+		background: var(--blue-700);
+		transform: scale(1.4);
+	}
+
+	:global(html.dark) .drum-dot.is-active {
+		background: var(--blue-400);
+	}
+
+	.drum-tick {
+		animation: drum-tick 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+
+	@keyframes drum-tick {
+		from {
+			opacity: 0;
+			transform: translateY(5px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
 	}
 
 	.drum-window {

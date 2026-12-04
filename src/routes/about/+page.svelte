@@ -1,8 +1,6 @@
 <script lang="ts">
 	import { journey } from '$lib/data';
 	import DrumScroll from '$lib/components/DrumScroll.svelte';
-	import ScrollIndicator from '$lib/components/ScrollIndicator.svelte';
-	import ScrollBack from '$lib/components/ScrollBack.svelte';
 
 	// Short, drum-friendly role names, in the same order as `journey`.
 	const chapterNames = [
@@ -28,8 +26,6 @@
 	}));
 </script>
 
-<ScrollBack prevRoute="/" prevLabel="Home" />
-
 <main class="about">
 	<DrumScroll
 		items={chapters}
@@ -38,8 +34,6 @@
 		titleLines={['How I got here.']}
 	/>
 </main>
-
-<ScrollIndicator nextRoute="/projects" nextLabel="Projects" kicker="Next" />
 
 <style>
 	.about {

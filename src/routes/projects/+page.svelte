@@ -3,7 +3,6 @@
 	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { projectCards } from '$lib/projects';
 	import ProjectCard from '$lib/components/ProjectCard.svelte';
-	import ScrollBack from '$lib/components/ScrollBack.svelte';
 	import ContactFlood from '$lib/components/ContactFlood.svelte';
 	import { transitionTo } from '$lib/pageTransition.svelte';
 
@@ -78,7 +77,6 @@
 	</noscript>
 </svelte:head>
 
-<ScrollBack prevRoute="/about" prevLabel="About" />
 
 <main class="projects-page">
 	<div class="page-wrap">

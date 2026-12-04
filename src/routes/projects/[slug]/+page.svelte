@@ -1,7 +1,5 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import ScrollBack from '$lib/components/ScrollBack.svelte';
-	import ScrollIndicator from '$lib/components/ScrollIndicator.svelte';
 	import TechStack from '$lib/components/TechStack.svelte';
 	import BrowserFrame from '$lib/components/BrowserFrame.svelte';
 	import CaseSection from '$lib/components/CaseSection.svelte';
@@ -73,7 +71,6 @@
 	<meta name="description" content={project.desc} />
 </svelte:head>
 
-<ScrollBack prevRoute="/projects/" prevLabel="Projects" />
 
 <main class="case-page">
 	<div class="case-wrap">
@@ -258,11 +255,6 @@
 		</div>
 	</div>
 
-	<ScrollIndicator
-		nextRoute={data.next ? `/projects/${data.next.slug}/` : '/projects/'}
-		nextLabel={data.next ? data.next.name : 'All projects'}
-		kicker={data.next ? 'Next project' : 'Back to'}
-	/>
 </main>
 
 <style>
