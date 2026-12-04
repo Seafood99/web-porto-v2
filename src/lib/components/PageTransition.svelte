@@ -172,6 +172,14 @@
 		}
 	}
 
+	/* A 40px blur on a 130vw element is expensive on phone GPUs. A smaller radius keeps
+	   the same glow during the transition at a fraction of the fill cost. */
+	@media (max-width: 767px) {
+		.arrival-glow {
+			filter: blur(18px);
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.arrival {
 			display: none;

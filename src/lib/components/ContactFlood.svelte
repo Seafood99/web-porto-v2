@@ -42,20 +42,30 @@
 		let queued = false;
 		let ready = false;
 
+		// Geometry is stable between resizes, so it is measured once (not every scroll
+		// frame). Reading offsetHeight/getComputedStyle per frame forced layout thrash.
+		let stageHeight = 0;
+		let scrollable = 0;
+		let lineHeight = 0;
+		let keyShift = 0;
+
+		const measure = () => {
+			if (!sectionEl || !stageEl) return;
+			stageHeight = stageEl.offsetHeight || window.innerHeight;
+			scrollable = sectionEl.offsetHeight - stageHeight;
+			const lineEl = sectionEl.querySelector<HTMLElement>('.flood-line');
+			const leadWrap = sectionEl.querySelector<HTMLElement>('.flood-lead-wrap');
+			const lineGap = lineEl ? parseFloat(getComputedStyle(lineEl).gap) || 0 : 0;
+			lineHeight = lineEl ? lineEl.offsetHeight : 0;
+			keyShift = leadWrap ? (leadWrap.offsetHeight + lineGap) / 2 : stageHeight * 0.07;
+		};
+
 		const apply = () => {
 			queued = false;
 			if (!live || !sectionEl || !stageEl) return;
 
-			const stageHeight = stageEl.offsetHeight || window.innerHeight;
-			const scrollable = sectionEl.offsetHeight - stageHeight;
 			const rect = sectionEl.getBoundingClientRect();
 			const p = scrollable > 0 ? clamp01(-rect.top / scrollable) : 0;
-
-			const lineEl = sectionEl.querySelector<HTMLElement>('.flood-line');
-			const leadWrap = sectionEl.querySelector<HTMLElement>('.flood-lead-wrap');
-			const lineGap = lineEl ? parseFloat(getComputedStyle(lineEl).gap) || 0 : 0;
-			const lineHeight = lineEl ? lineEl.offsetHeight : 0;
-			const keyShift = leadWrap ? (leadWrap.offsetHeight + lineGap) / 2 : stageHeight * 0.07;
 
 			const sunScale = track(p, [
 				[0, 0.5],
@@ -226,7 +236,10 @@
 		};
 
 		const onScroll = () => queue();
-		const onResize = () => queue(true);
+		const onResize = () => {
+			measure();
+			queue(true);
+		};
 
 		const syncMotion = () => {
 			if (media.matches) {
@@ -242,6 +255,7 @@
 			// Let the tall sticky layout settle, then measure it and let Lenis know.
 			requestAnimationFrame(() => {
 				requestAnimationFrame(() => {
+					measure();
 					queue(true);
 					window.dispatchEvent(new Event('resize'));
 				});
@@ -251,7 +265,10 @@
 		observer = new IntersectionObserver(
 			([entry]) => {
 				active = entry.isIntersecting;
-				if (active) queue(true);
+				if (active) {
+					measure();
+					queue(true);
+				}
 			},
 			{ rootMargin: '30% 0px 30% 0px' }
 		);
@@ -372,12 +389,14 @@
 
 		position: relative;
 		z-index: 1;
+		min-height: 100vh;
 		min-height: 100svh;
 		background: var(--flood-night);
 		color: var(--flood-key);
 	}
 
 	.flood.is-live {
+		height: calc((var(--flood-hold, 2.3) + 1) * 100vh);
 		height: calc((var(--flood-hold, 2.3) + 1) * 100svh);
 		min-height: 0;
 		background: transparent;
@@ -387,6 +406,7 @@
 		position: relative;
 		display: grid;
 		place-items: center;
+		min-height: 100vh;
 		min-height: 100svh;
 		overflow: clip;
 		isolation: isolate;
@@ -396,6 +416,7 @@
 	.flood.is-live .flood-stage {
 		position: sticky;
 		top: 0;
+		height: 100vh;
 		height: 100svh;
 		min-height: 0;
 		contain: layout paint;

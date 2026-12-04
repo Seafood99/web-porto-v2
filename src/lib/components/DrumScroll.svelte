@@ -66,7 +66,10 @@
 	function update() {
 		if (!sceneEl) return;
 		const rect = sceneEl.getBoundingClientRect();
-		const scrollable = sceneEl.offsetHeight - window.innerHeight;
+		// Use the sticky stage's measured height (100svh) instead of window.innerHeight,
+		// which changes as the mobile browser chrome collapses and made pinned scroll jump.
+		const stageHeight = stageEl?.clientHeight || window.innerHeight;
+		const scrollable = sceneEl.offsetHeight - stageHeight;
 		if (scrollable <= 0) {
 			progress = 0;
 			return;
@@ -217,12 +220,14 @@
 		--gutter: clamp(16px, 4vw, 56px);
 		position: relative;
 		z-index: 1;
+		height: calc((var(--hold, 2.8) + 1) * 100vh);
 		height: calc((var(--hold, 2.8) + 1) * 100svh);
 	}
 
 	.scene-stage {
 		position: sticky;
 		top: 0;
+		height: 100vh;
 		height: 100svh;
 		overflow: clip;
 	}

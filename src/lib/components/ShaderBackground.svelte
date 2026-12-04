@@ -246,35 +246,17 @@ void main() {
 `;
 
 		const compile = (type: number, src: string) => {
-			const s = gl.createShader(type)!;
-			gl.shaderSource(s, src);
-			gl.compileShader(s);
+			const s = gl!.createShader(type)!;
+			gl!.shaderSource(s, src);
+			gl!.compileShader(s);
 			return s;
 		};
 
-		const program = gl.createProgram()!;
-		gl.attachShader(program, compile(gl.VERTEX_SHADER, VERT));
-		gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAG));
-		gl.linkProgram(program);
-		gl.useProgram(program);
-
-		const buf = gl.createBuffer();
-		gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-		gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-		const loc = gl.getAttribLocation(program, 'a_position');
-		gl.enableVertexAttribArray(loc);
-		gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-
-		const uni = {
-			colors: gl.getUniformLocation(program, 'u_colors'),
-			scene: gl.getUniformLocation(program, 'u_scene'),
-			shape: gl.getUniformLocation(program, 'u_shape'),
-			surface: gl.getUniformLocation(program, 'u_surface'),
-			finish: gl.getUniformLocation(program, 'u_finish'),
-			transform: gl.getUniformLocation(program, 'u_transform'),
-			space: gl.getUniformLocation(program, 'u_space'),
-			cursor: gl.getUniformLocation(program, 'u_cursor')
-		};
+		type Uni = Record<
+			'colors' | 'scene' | 'shape' | 'surface' | 'finish' | 'transform' | 'space' | 'cursor',
+			WebGLUniformLocation | null
+		>;
+		let uni!: Uni;
 
 		// Subscribe to theme changes — update color uniform when dark toggled.
 		let lastDark = theme.isDark;
@@ -286,18 +268,48 @@ void main() {
 			for (let i = pal.length; i < 8; i++) flat.set(pal[pal.length - 1], i * 3);
 			gl!.uniform3fv(uni.colors, flat);
 		}
-		applyPalette(theme.isDark);
 
-		gl.uniform4f(uni.shape, UNIFORMS.scale, UNIFORMS.intensity, UNIFORMS.paramA, UNIFORMS.warp);
-		gl.uniform4f(
-			uni.surface,
-			UNIFORMS.detail,
-			UNIFORMS.contrast,
-			UNIFORMS.brightness,
-			UNIFORMS.saturation
-		);
-		gl.uniform4f(uni.finish, UNIFORMS.hue, UNIFORMS.vignette, UNIFORMS.blur, UNIFORMS.grain);
-		gl.uniform4f(uni.transform, UNIFORMS.seed, UNIFORMS.rotate, UNIFORMS.drift, UNIFORMS.oklab);
+		// Build every GL object. Called once, and again after a lost context is
+		// restored — mobile GPUs drop the context on backgrounding/GPU resets.
+		function setupGL() {
+			const program = gl!.createProgram()!;
+			gl!.attachShader(program, compile(gl!.VERTEX_SHADER, VERT));
+			gl!.attachShader(program, compile(gl!.FRAGMENT_SHADER, FRAG));
+			gl!.linkProgram(program);
+			gl!.useProgram(program);
+
+			const buf = gl!.createBuffer();
+			gl!.bindBuffer(gl!.ARRAY_BUFFER, buf);
+			gl!.bufferData(gl!.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl!.STATIC_DRAW);
+			const loc = gl!.getAttribLocation(program, 'a_position');
+			gl!.enableVertexAttribArray(loc);
+			gl!.vertexAttribPointer(loc, 2, gl!.FLOAT, false, 0, 0);
+
+			uni = {
+				colors: gl!.getUniformLocation(program, 'u_colors'),
+				scene: gl!.getUniformLocation(program, 'u_scene'),
+				shape: gl!.getUniformLocation(program, 'u_shape'),
+				surface: gl!.getUniformLocation(program, 'u_surface'),
+				finish: gl!.getUniformLocation(program, 'u_finish'),
+				transform: gl!.getUniformLocation(program, 'u_transform'),
+				space: gl!.getUniformLocation(program, 'u_space'),
+				cursor: gl!.getUniformLocation(program, 'u_cursor')
+			};
+
+			applyPalette(theme.isDark);
+			gl!.uniform4f(uni.shape, UNIFORMS.scale, UNIFORMS.intensity, UNIFORMS.paramA, UNIFORMS.warp);
+			gl!.uniform4f(
+				uni.surface,
+				UNIFORMS.detail,
+				UNIFORMS.contrast,
+				UNIFORMS.brightness,
+				UNIFORMS.saturation
+			);
+			gl!.uniform4f(uni.finish, UNIFORMS.hue, UNIFORMS.vignette, UNIFORMS.blur, UNIFORMS.grain);
+			gl!.uniform4f(uni.transform, UNIFORMS.seed, UNIFORMS.rotate, UNIFORMS.drift, UNIFORMS.oklab);
+		}
+
+		setupGL();
 
 		let mouseX = 0,
 			mouseY = 0;
@@ -309,14 +321,16 @@ void main() {
 
 		const start = performance.now();
 		const isMobile = window.matchMedia('(pointer: coarse)').matches;
-		let lastRenderAt = performance.now();
+		// Phones are fill-rate bound. The background is a soft gradient field, so a
+		// lower internal resolution is imperceptible but roughly halves the GPU work.
+		const maxPixels = isMobile ? 640000 : 2000000;
 
 		const resize = () => {
 			bounds = canvas!.getBoundingClientRect();
 			const dpr = Math.min(window.devicePixelRatio || 1, 2);
 			const rawW = Math.max(1, Math.round(bounds.width * dpr));
 			const rawH = Math.max(1, Math.round(bounds.height * dpr));
-			const pixelScale = Math.min(1, Math.sqrt(2000000 / Math.max(1, rawW * rawH)));
+			const pixelScale = Math.min(1, Math.sqrt(maxPixels / Math.max(1, rawW * rawH)));
 			const w = Math.max(1, Math.round(rawW * pixelScale));
 			const h = Math.max(1, Math.round(rawH * pixelScale));
 			if (canvas!.width !== w || canvas!.height !== h) {
@@ -329,9 +343,13 @@ void main() {
 		resize();
 
 		let rafId = 0;
+		let onMove: ((e: PointerEvent) => void) | undefined;
+		let onLeave: (() => void) | undefined;
 
-		if (UNIFORMS.cursorEnabled) {
-			const onMove = (e: PointerEvent) => {
+		// The cursor distortion is meaningless on touch and only adds uniforms and
+		// pointer work, so it is wired up on fine pointers only.
+		if (UNIFORMS.cursorEnabled && !isMobile) {
+			onMove = (e: PointerEvent) => {
 				bounds = canvas!.getBoundingClientRect();
 				const inside = e.clientX >= bounds.left && e.clientX <= bounds.right;
 				if (!inside) {
@@ -342,14 +360,31 @@ void main() {
 				targetY = -(((e.clientY - bounds.top) / bounds.height) * 2 - 1);
 				targetPresence = 1;
 			};
-			const onLeave = () => {
+			onLeave = () => {
 				targetPresence = 0;
 			};
 			window.addEventListener('pointermove', onMove, { passive: true });
 			window.addEventListener('pointercancel', onLeave);
 		}
 
+		// Pause drawing when the tab is hidden or the canvas is scrolled away.
+		let visible = true;
+		const io = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting), {
+			threshold: 0
+		});
+		io.observe(canvas!);
+
+		// Cap the animated background to a steady 30fps on phones instead of the old
+		// logic, which skipped frames irregularly and froze the shader mid-scroll.
+		const minFrameMs = isMobile ? 1000 / 30 : 0;
+		let lastDrawAt = 0;
+
 		const render = (now: number) => {
+			rafId = requestAnimationFrame(render);
+			if (document.hidden || !visible) return;
+			if (minFrameMs > 0 && now - lastDrawAt < minFrameMs) return;
+			lastDrawAt = now;
+
 			if (theme.isDark !== lastDark) {
 				lastDark = theme.isDark;
 				applyPalette(theme.isDark);
@@ -359,20 +394,6 @@ void main() {
 			mouseX += (targetX - mouseX) * follow;
 			mouseY += (targetY - mouseY) * follow;
 			cursorPresence += (targetPresence - cursorPresence) * follow;
-
-			if (isMobile) {
-				const idleMs = now - lastRenderAt;
-				if (document.documentElement.dataset.scrolling === '1') {
-					lastRenderAt = now;
-					rafId = requestAnimationFrame(render);
-					return;
-				}
-				if (idleMs < 50) {
-					rafId = requestAnimationFrame(render);
-					return;
-				}
-			}
-			lastRenderAt = now;
 
 			gl!.uniform4f(
 				uni.scene,
@@ -384,19 +405,36 @@ void main() {
 			gl!.uniform4f(uni.space, UNIFORMS.offsetX, UNIFORMS.offsetY, mouseX, mouseY);
 			gl!.uniform4f(
 				uni.cursor,
-				UNIFORMS.cursorEnabled ? cursorPresence : 0,
+				UNIFORMS.cursorEnabled && !isMobile ? cursorPresence : 0,
 				UNIFORMS.cursorEffect,
 				UNIFORMS.cursorStrength,
 				UNIFORMS.cursorRadius
 			);
 			gl!.drawArrays(gl!.TRIANGLES, 0, 3);
-			rafId = requestAnimationFrame(render);
 		};
 		rafId = requestAnimationFrame(render);
 
+		const onContextLost = (e: Event) => {
+			e.preventDefault();
+			cancelAnimationFrame(rafId);
+			rafId = 0;
+		};
+		const onContextRestored = () => {
+			setupGL();
+			resize();
+			if (!rafId) rafId = requestAnimationFrame(render);
+		};
+		canvas!.addEventListener('webglcontextlost', onContextLost);
+		canvas!.addEventListener('webglcontextrestored', onContextRestored);
+
 		return () => {
 			cancelAnimationFrame(rafId);
+			io.disconnect();
 			window.removeEventListener('resize', resize);
+			canvas!.removeEventListener('webglcontextlost', onContextLost);
+			canvas!.removeEventListener('webglcontextrestored', onContextRestored);
+			if (onMove) window.removeEventListener('pointermove', onMove);
+			if (onLeave) window.removeEventListener('pointercancel', onLeave);
 		};
 	});
 </script>

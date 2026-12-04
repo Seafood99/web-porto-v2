@@ -233,6 +233,17 @@
 		-webkit-backdrop-filter: blur(16px) saturate(1.8);
 		border-bottom: 1px solid var(--border);
 	}
+
+	/* On phones the bar floats over the animating WebGL background; a live backdrop
+	   blur forces a full-screen recomposite every frame. An opaque fill looks the same
+	   and is far cheaper. */
+	@media (max-width: 767px) {
+		.mobile-navbar.scrolled {
+			background: var(--bg-card);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+	}
 	.mobile-navbar-inner {
 		display: flex;
 		align-items: center;
